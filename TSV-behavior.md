@@ -8,6 +8,7 @@ sys_name	mycolumn
 ```
 Creates a value in `mycolumn`:
 * **WDS with smart-quote replacement:** scalar `hello`
+* **WDS without smart-quote replacement:** scalar `hello`
 
 ---
 
@@ -17,6 +18,7 @@ sys_name	mycolumn
 ```
 creates the following value in the column `mycolumn`:
 * **WDS with smart-quote replacement:** scalar `“hello“`
+* **WDS without smart-quote replacement:** scalar `“hello“`
 
 ---
 
@@ -26,6 +28,7 @@ sys_name	mycolumn
 ```
 creates the following value in the column `mycolumn`:
 * **WDS with smart-quote replacement:** scalar `I said “hello“ first`
+* **WDS without smart-quote replacement:** scalar `I said “hello“ first`
 
 ---
 
@@ -35,6 +38,7 @@ sys_name	mycolumn
 ```
 creates the following array values in the column `mycolumn`:
 * **WDS with smart-quote replacement:** array `hello`, `world`
+* **WDS without smart-quote replacement:** array `hello`, `world`
 
 ---
 
@@ -44,6 +48,7 @@ sys_name	mycolumn
 ```
 creates the following array values in the column `mycolumn`:
 * **WDS with smart-quote replacement:** array `hello`, `world`
+* **WDS without smart-quote replacement:** scalar `[“hello“, “world“]`
 
 ---
 
@@ -53,6 +58,7 @@ sys_name	mycolumn
 ```
 creates the following values in the column `mycolumn`:
 * **WDS with smart-quote replacement:** scalar `[\"I said “hello“\", \"You said “world“\"]`
+* **WDS without smart-quote replacement:** array `I said “hello“`, `You said “world“`
 
 
 
