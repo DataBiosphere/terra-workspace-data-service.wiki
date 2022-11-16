@@ -23,15 +23,6 @@ For instance, to create a relation to a record of type "participant" with an id 
 terra-wds:/participant/user-123
 ```
 
-# Arrays
-
-To create an array value, represent that array using JSON syntax. That is, include all array values as a comma-delimited list inside square brackets `[]`. 
-
-For instance, to create an array value containing the numbers 2, 4, and 6:
-```
-[2,4,6]
-```
-
 # Numbers
 
 Unquoted numbers in your TSV will be created as numbers in WDS. `2`, `3.14`, and `-999` will all be created as numbers.
@@ -58,10 +49,28 @@ To create a Datetime in WDS, specify a date value using ISO-8601 format of `YYYY
 
 Datetimes support nanoseconds as well, for example `2011-12-03T10:15:30.123456789`.
 
+# Strings
+
+Any values in your TSV that do not resolve to a relation, number, boolean, date, or datetime will be created as strings.
+
+To explicitly create a string in WDS with a value that would otherwise resolve to a relation, number, boolean, date, or datetime, wrap your string in double quotes. For instance: `"123"` or `"true"`.
+
 # Special Characters
 
 To include most special characters inside a string value inside your TSV, simply wrap your string in double quotes. For instance, to include the tab character inside a string: `"hello   world"`. Without the quotes, the tab character would be treated as a delimiter.
 
 To include the double-quote character itself inside a string value, escape it with a backslash: `"I said \"hello\""`.
 
+# Arrays
 
+To create an array value, represent that array using JSON syntax. That is, include all array values as a comma-delimited list inside square brackets `[]`. Values inside an array can be any of the datatypes above: relation, number, boolean, date, datetime, string.
+
+For instance, to create an array value containing the numbers 2, 4, and 6:
+```
+[2,4,6]
+```
+
+To create an array value containing strings:
+```
+[foo,bar,"\"baz\" is the best"]
+```
