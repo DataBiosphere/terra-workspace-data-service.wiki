@@ -92,3 +92,5 @@ In an uncommon case, smart quotes within your TSV will cause problems. This happ
 In this situation, WDS will _not_ create an array, and will instead treat the entire TSV cell as a single string.
 
 For instance, a TSV value of `["I said “hello“", "You said “world“"]` will create a string scalar in WDS of `[\"I said “hello“\", \"You said “world“\"]`.
+
+For more examples of smart quote handling, see https://github.com/DataBiosphere/terra-workspace-data-service/wiki/TSV-smart-quote-behavior.
