@@ -2,9 +2,15 @@
 
 The column headers in the TSV - i.e. the names of the attributes in your data - cannot start with "sys_" and must only contain letters, numbers, spaces, dashes or underscores.
 
-# Primary Key
+# Record Id (Primary Key)
 
-_the following will only be true once #142 merges_
+The record id is the primary key of the record. Its value must be specified when retrieving or updating individual records. Any rows in a TSV that have the same value for the record id will be combined into the same record.
+
+_the following will only be true once [#142](https://github.com/DataBiosphere/terra-workspace-data-service/pull/142) merges_
+
+During TSV upload, you can specify (how??) which column in the TSV represents the record id.
+
+If you do not specify a column, WDS will default to using the first column of the TSV. 
 
 # Relations
 
