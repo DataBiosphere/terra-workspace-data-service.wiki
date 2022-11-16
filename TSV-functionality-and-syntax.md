@@ -48,6 +48,16 @@ All unquoted casings of "true" and "false" will be created as booleans in WDS. `
 
 Only "true" and "false" variants will become booleans. Other values which indicate booleans in some programming languages such as `0`, `1`, `Yes`, or `No` will be created as strings.
 
+# Dates
+
+To create a Date in WDS, specify a date value using ISO-8601 format of `YYYY-MM-DD`, for instance `2011-12-03`.
+
+# Datetimes
+
+To create a Datetime in WDS, specify a date value using ISO-8601 format of `YYYY-MM-DDTHH:MM:SS`, for instance `2011-12-03T10:15:30`.
+
+Datetimes support nanoseconds as well, for example `2011-12-03T10:15:30.123456789`.
+
 # Special Characters
 
 To include most special characters inside a string value inside your TSV, simply wrap your string in double quotes. For instance, to include the tab character inside a string: `"hello   world"`. Without the quotes, the tab character would be treated as a delimiter.
