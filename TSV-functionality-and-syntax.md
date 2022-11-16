@@ -65,6 +65,8 @@ To include the double-quote character itself inside a string value, escape it wi
 
 To create an array value, represent that array using JSON syntax. That is, include all array values as a comma-delimited list inside square brackets `[]`. Values inside an array can be any of the datatypes above: relation, number, boolean, date, datetime, string.
 
+_arrays of relations will only be supported once AJ-653 merges_
+
 For instance, to create an array value containing the numbers 2, 4, and 6:
 ```
 [2,4,6]
