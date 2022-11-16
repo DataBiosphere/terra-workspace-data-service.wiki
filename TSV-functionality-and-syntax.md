@@ -76,3 +76,19 @@ To create an array value containing strings:
 ```
 [foo,bar,"\"baz\" is the best"]
 ```
+
+# Smart Quotes
+
+When exporting a TSV from a spreadsheet program, some applications will create smart quotes, aka angled quotes `“..”` instead of straight quotes `"…"`. WDS does its best to interpret smart quotes equal to straight quotes.
+
+In TSVs, all scalar values and most array values can use smart or straight quotes. The following will be treated as equivalent by WDS:
+* `“hello“` and `"hello"` will both create a value of `hello` in WDS
+* `[“hello“, “world“]` and `["hello","world"]` will both create an array of `hello` and `world` in WDS
+
+In an uncommon case, smart quotes within your TSV will cause problems. This happens only under the following circumstances:
+* your data is an array of strings
+* values within the array contain internal smart quotes - that is, the smart quotes are not the first and last characters.
+
+In this situation, WDS will _not_ create an array, and will instead treat the entire TSV cell as a single string.
+
+For instance, a TSV value of `["I said “hello“", "You said “world“"]` will create a string scalar in WDS of `[\"I said “hello“\", \"You said “world“\"]`.
