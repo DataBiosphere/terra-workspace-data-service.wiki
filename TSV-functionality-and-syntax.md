@@ -35,7 +35,7 @@ WDS does NOT allow leading zeros in numbers. A value of 00045 will be created as
 
 All unquoted casings of "true" and "false" will be created as booleans in WDS. `True`, `true`, `tRuE`, and `TRUE` will all be booleans.
 
-`"true"` will be created as a string, not a number, because it is in quotes.
+`"true"` (e.g. a quoted value in the TSV) will also be created as a boolean
 
 Only "true" and "false" variants will become booleans. Other values which indicate booleans in some programming languages such as `0`, `1`, `Yes`, or `No` will be created as strings.
 
