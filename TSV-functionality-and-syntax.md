@@ -77,6 +77,18 @@ To create an array value containing strings:
 [foo,bar,"\"baz\" is the best"]
 ```
 
+To create an array value containing booleans:
+
+```
+"[true, false, true]"
+```
+
+however, WDS is smart enough to ingest different casings of the booleans -- e.g. something like such will work too:
+
+```
+"[TRUE, fALSE, True]"
+```
+
 # Smart Quotes
 
 When exporting a TSV from a spreadsheet program, some applications will create smart quotes, aka angled quotes `“..”` instead of straight quotes `"…"`. WDS does its best to interpret smart quotes equal to straight quotes.
