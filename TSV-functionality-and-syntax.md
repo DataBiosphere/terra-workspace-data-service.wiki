@@ -6,9 +6,7 @@ The column headers in the TSV - i.e. the names of the attributes in your data - 
 
 The record id is the primary key of the record. Its value must be specified when retrieving or updating individual records. Any rows in a TSV that have the same value for the record id will be combined into the same record.
 
-_the following will only be true once [#142](https://github.com/DataBiosphere/terra-workspace-data-service/pull/142) merges_
-
-During TSV upload, you can specify (how??) which column in the TSV represents the record id.
+During TSV upload, the optional `primaryKey` parameter specifies which column in the TSV represents the record id.
 
 If you do not specify a column, WDS will default to using the first column of the TSV. 
 
@@ -16,7 +14,7 @@ If you do not specify a column, WDS will default to using the first column of th
 
 To create a relation from one record to another, represent that relation as a string URI within your TSV. The syntax for a relation is:
 ```
-terra-wds:/${target-type}/${target-id}
+terra-wds:/{target-type}/{target-id}
 ```
 For instance, to create a relation to a record of type "participant" with an id of "user-123":
 ```
@@ -65,8 +63,6 @@ To include the double-quote character itself inside a string value, escape it wi
 
 To create an array value, represent that array using JSON syntax. That is, include all array values as a comma-delimited list inside square brackets `[]`. Values inside an array can be any of the datatypes above: relation, number, boolean, date, datetime, string.
 
-_arrays of relations will only be supported once AJ-653 merges_
-
 For instance, to create an array value containing the numbers 2, 4, and 6:
 ```
 [2,4,6]
@@ -80,14 +76,25 @@ To create an array value containing strings:
 To create an array value containing booleans:
 
 ```
-"[true, false, true]"
+[true, false, true]
 ```
 
 however, WDS is smart enough to ingest different casings of the booleans -- e.g. something like such will work too:
 
 ```
-"[TRUE, fALSE, True]"
+[TRUE, fALSE, True]
 ```
+_arrays of relations will only be fully supported once AJ-734 and AJ-735 merge_
+
+Arrays of relations must all relate to the same record type, e.g.
+```
+[terra-wds:/type/1, terra-wds:/type/2]
+```
+But not:
+```
+[terra-wds:/sample/1, terra-wds:/type/2]
+```
+
 
 # Smart Quotes
 
