@@ -72,6 +72,8 @@ To create an array value containing strings:
 ```
 ["foo","bar","\"baz\" is the best"]
 ```
+Note that without the inner quotes, an array of strings will evaluate to a single string: `[foo, bar, "baz" is the best]` becomes
+_"[foo, bar, \"baz\" is the best]"_
 
 To create an array value containing booleans:
 
@@ -93,6 +95,14 @@ Arrays of relations must all relate to the same record type, e.g.
 But not:
 ```
 ["terra-wds:/sample/1", "terra-wds:/type/2"]
+```
+Mixing types in an array will result in an array of strings, e.g.:
+```
+["hello", 123, True]
+```
+becomes
+```
+["hello", "123", "True"]
 ```
 
 
