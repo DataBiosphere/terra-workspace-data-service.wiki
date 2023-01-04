@@ -70,7 +70,7 @@ For instance, to create an array value containing the numbers 2, 4, and 6:
 
 To create an array value containing strings:
 ```
-[foo,bar,"\"baz\" is the best"]
+["foo","bar","\"baz\" is the best"]
 ```
 
 To create an array value containing booleans:
@@ -88,11 +88,11 @@ _arrays of relations will only be fully supported once AJ-734 and AJ-735 merge_
 
 Arrays of relations must all relate to the same record type, e.g.
 ```
-[terra-wds:/type/1, terra-wds:/type/2]
+["terra-wds:/type/1", "terra-wds:/type/2"]
 ```
 But not:
 ```
-[terra-wds:/sample/1, terra-wds:/type/2]
+["terra-wds:/sample/1", "terra-wds:/type/2"]
 ```
 
 
