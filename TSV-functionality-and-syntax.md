@@ -86,7 +86,6 @@ however, WDS is smart enough to ingest different casings of the booleans -- e.g.
 ```
 [TRUE, fALSE, True]
 ```
-_arrays of relations will only be fully supported once AJ-734 and AJ-735 merge_
 
 Arrays of relations must all relate to the same record type, e.g.
 ```
