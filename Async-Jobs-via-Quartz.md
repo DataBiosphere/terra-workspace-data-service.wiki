@@ -38,6 +38,7 @@ At a high level, the flow of an asynchronous API is:
     1. Retrieve any necessary inputs from `JobExecutionContext.getMergedJobDataMap()`, potentially using the helper methods inside `QuartzJob`
     2. Perform your custom business logic
     3. Throw an exception on any failures, potentially using `JobExecutionException`
+    4. Persist any user-facing output to the `Job` using a `JobResult` subclass
 
 
 
