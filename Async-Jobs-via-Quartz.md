@@ -40,7 +40,5 @@ At a high level, the flow of an asynchronous API is:
     3. Throw an exception on any failures, potentially using `JobExecutionException`
     4. Persist any user-facing output to the `Job` using a `JobResult` subclass
 
-![WDS Async API flow](https://github.com/DataBiosphere/terra-workspace-data-service/assets/6041577/1735c970-bd5c-4747-96f8-f7fe77414c35)
-
-
+![WDS Async API flow (1)](https://github.com/DataBiosphere/terra-workspace-data-service/assets/6041577/c12b007f-ed63-4885-a0ed-d542c5cdcf34)
 
