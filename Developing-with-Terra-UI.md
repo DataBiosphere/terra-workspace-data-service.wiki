@@ -26,4 +26,6 @@ export TERRA_UI_USE_LOCAL_WDS_FOR_WORKSPACE=$WORKSPACE_ID
 
 [Start Terra UI](https://github.com/DataBiosphere/terra-ui/wiki/Getting-started#running-terra-ui)
 
+Terra UI will make a request to WDS to create an instance for the workspace if one does not already exist. To do this, you must be logged in in Terra UI. If you are not, you'll see an error in the console. Log in and refresh the page to set up the mock response.
+
 Navigate to the Data tab of the configured workspace. 
