@@ -11,5 +11,7 @@ https://github.com/DataBiosphere/terra-workspace-data-service/pull/188
 
 `@TestInstance(TestInstance.Lifecycle.PER_CLASS)`
 
+Most tests can extend [TestBase](https://github.com/DataBiosphere/terra-workspace-data-service/blob/main/service/src/test/java/org/databiosphere/workspacedataservice/common/TestBase.java), which sets some properties including `twds.instance.workspace-id`.  `TestBase` is also explicitly set to be a `data-plane` test;  it may be useful to extend this class for a `control-plane` test but in order to avoid using both `data-plane` and `control-plane` you should set `inheritProfiles = false` like so: `@ActiveProfiles(value = "control-plane", inheritProfiles = false)`
+
 ### Other patterns
 `TestDao` is used when you need to query the database directly for the purpose of a test.
