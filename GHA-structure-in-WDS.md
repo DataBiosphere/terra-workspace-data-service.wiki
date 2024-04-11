@@ -40,6 +40,23 @@ graph LR;
     tag-->|calls|appvers
 
 ```
+### What each workflow does
+| Workflow    | Jobs |
+| -------- | ------- |
+| build-and-integration-test.yml  | `./gradlew integrationTest`, upload test reports    |
+| build-and-test.yml | `./gradlew --build-cache --scan test jacocoTestReport`, sonar scan and upload test reports    |
+| publish-app-version.yml    | create terra-helmfile PR, set version in dev   |
+| publish-docker.yml |  build docker image, tag with new version and/or git hash, push image to GCR and ACR, report version to Sherlock |
+| publish-java-client.yml | build, push java client to artifactory |
+| publish-pacts.yml | bumps tag, builds consumer contract tests, publish pacts to pact broker, run can-i-deploy |
+| release-drafter.yml | updates draft for next release |
+| release-python-client.yml | builds python client, runs pytest, publish to pypi |
+| run-e2e-tests.yaml | create-bee, attach-landing-zone, run e2e test, destroy-bee, report workflow result |
+| submit-dependencies.yml | generates and submits dependency graph for dependabot |
+| tag-0.3.0.yml | bumps tag to new version |
+| tag.yml | bumps tag to new version, call python client, call java client, call docker image, creates a release, call publish app version|
+
+
 ## Proposed new GHA structure
 ```mermaid
 %%{init: {"flowchart": {"defaultRenderer": "elk"}} }%%
