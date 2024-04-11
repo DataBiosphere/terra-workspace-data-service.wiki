@@ -82,7 +82,8 @@ graph LR;
     tag-->|calls|appvers
     tag-->|calls|tag3
     buildtest-->|calls|tag3
-
+    bumpskip["bump-skip(action)"]
+    buildtest-->|calls|bumpskip
 ```
 Changes: 
 - `tag.yml` renamed to `tag-and-publish.yml` 
