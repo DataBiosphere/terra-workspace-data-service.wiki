@@ -25,6 +25,7 @@ graph LR;
     pr-->|all branches|docker
     pr-->|all branches|python
     push-->|all branches|buildtest
+    push-->|to main|docker
     push-->|to main|pacts
     push-->|to main|release
     push-->|to main|subdep
@@ -83,7 +84,6 @@ graph LR;
     pr-->|all branches|docker
     pr-->|all branches|python
     push-->|all branches|buildtest
-    push-->|to main|docker
     push-->|to main|pacts
     push-->|to main|release
     push-->|to main|subdep
