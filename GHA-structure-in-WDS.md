@@ -43,14 +43,14 @@ graph LR;
 ### What each workflow does
 | Workflow    | Jobs |
 | -------- | ------- |
-| build-and-integration-test.yml  | `./gradlew integrationTest`, upload test reports    |
-| build-and-test.yml | `./gradlew --build-cache --scan test jacocoTestReport`, sonar scan and upload test reports    |
+| build-and-integration-test.yml  | `./gradlew integrationTest`, upload test reports (only on failure)   |
+| build-and-test.yml | `./gradlew --build-cache --scan test jacocoTestReport`, sonar scan, upload test reports (only on failure)    |
 | publish-app-version.yml    | create terra-helmfile PR, set version in dev   |
 | publish-docker.yml |  build docker image, tag with new version and/or git hash, push image to GCR and ACR, report version to Sherlock |
 | publish-java-client.yml | build, push java client to artifactory |
 | publish-pacts.yml | bumps tag, builds consumer contract tests, publish pacts to pact broker, run can-i-deploy |
 | release-drafter.yml | updates draft for next release |
-| release-python-client.yml | builds python client, runs pytest, publish to pypi |
+| release-python-client.yml | builds python client, runs pytest, publish to pypi (only on main) |
 | run-e2e-tests.yaml | create-bee, attach-landing-zone, run e2e test, destroy-bee, report workflow result |
 | submit-dependencies.yml | generates and submits dependency graph for dependabot |
 | tag-0.3.0.yml | bumps tag to new version |
