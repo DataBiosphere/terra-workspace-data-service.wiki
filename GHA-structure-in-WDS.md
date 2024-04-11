@@ -71,7 +71,6 @@ graph LR;
     push-->|to main|pacts
     push-->|to main|release
     push-->|to main|subdep
-    push-->|to main|tag3
     dispatch-->|schedule or manual|e2e
     dispatch-->|manual|tag
     pacts-->|calls|tag3
@@ -82,9 +81,11 @@ graph LR;
     tag-->|calls|docker
     tag-->|calls|appvers
     tag-->|calls|tag3
+    buildtest-->|calls|tag3
 
 ```
 Changes: 
 - `tag.yml` renamed to `tag-and-publish.yml` 
 - `tag-0.3.0.yml` renamed to `tag.yml`
 - Instead of directly bumping the tag, `tag-and-publish.yml` now calls `tag.yml`
+- `build-and-test.yml` now also calls `tag.yml` with a bump-check to only bump for push to main
