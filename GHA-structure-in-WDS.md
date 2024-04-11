@@ -73,7 +73,7 @@ graph LR;
     appvers[publish-app-version.yml]
     release[release-drafter.yml]
     subdep[submit-dependencies.yml]
-    tag[tag-and-publish.yml]
+    tagpub[tag-and-publish.yml]
     java[publish-java-client.yml]
     e2e[run-e2e-tests.yml]
     bee["create-bee(action)"]
@@ -92,11 +92,11 @@ graph LR;
     pacts-->|calls|tag3
     e2e-->|uses|bee
     e2e-->|uses|landing
-    tag-->|calls|python
-    tag-->|calls|java
-    tag-->|calls|docker
-    tag-->|calls|appvers
-    tag-->|calls|tag3
+    tagpub-->|calls|python
+    tagpub-->|calls|java
+    tagpub-->|calls|docker
+    tagpub-->|calls|appvers
+    tagpub-->|calls|tag3
     bumpskip["bump-skip(action)"]
     buildtest-->|uses|bumpskip
     buildtest-->|"calls (on push to main)"|docker
