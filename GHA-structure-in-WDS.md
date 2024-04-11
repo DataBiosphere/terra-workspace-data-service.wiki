@@ -25,7 +25,6 @@ graph LR;
     pr-->|all branches|docker
     pr-->|all branches|python
     push-->|all branches|buildtest
-    push-->|to main|docker
     push-->|to main|pacts
     push-->|to main|release
     push-->|to main|subdep
@@ -107,4 +106,4 @@ Changes:
 - `tag-0.3.0.yml` renamed to `tag.yml`
 - Instead of directly bumping the tag, `tag-and-publish.yml` now calls `tag.yml`
 - `tag-and-publish.yml` does a *minor* bump - this is used for WDS releases.  Merges to main continue to do *patch* bumps.
-- `build-and-test.yml` also calls `publish-docker.yml` on push to main, so that a docker image is available and known to Sherlock for every version.
+- `publish-docker.yml` is not called directly on push to main; instead it is called from `build-and-test.yml` so that the new tag can be passed in
