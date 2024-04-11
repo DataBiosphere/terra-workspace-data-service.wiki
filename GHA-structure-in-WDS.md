@@ -83,7 +83,7 @@ graph LR;
     tag-->|calls|tag3
     bumpskip["bump-skip(action)"]
     buildtest-->|uses|bumpskip
-    buildtest-->|calls|docker
+    buildtest-->|"calls (on push to main)"|docker
 ```
 Changes: 
 - `tag.yml` renamed to `tag-and-publish.yml` 
