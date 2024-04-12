@@ -37,7 +37,6 @@ graph LR;
     tagpub-->|calls|java
     tagpub-->|calls|docker
     tagpub-->|calls|appvers
-    tagpub-->|calls|tag3
     bumpskip["bump-skip(action)"]
     buildtest-->|uses|bumpskip
     buildtest-->|"calls (on push to main)"|docker
