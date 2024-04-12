@@ -29,7 +29,7 @@ graph LR;
     push-->|to main|release
     push-->|to main|subdep
     dispatch-->|schedule or manual|e2e
-    dispatch-->|manual|tag
+    dispatch-->|manual|tagpub
     pacts-->|calls|tag3
     e2e-->|uses|bee
     e2e-->|uses|landing
