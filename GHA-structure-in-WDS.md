@@ -46,7 +46,7 @@ graph LR;
 | Workflow    | Jobs |
 | -------- | ------- |
 | build-and-integration-test.yml  | `./gradlew integrationTest`, upload test reports (only on failure)   |
-| build-and-test.yml | `./gradlew --build-cache --scan test jacocoTestReport`, sonar scan, upload test reports (only on failure), calls tag (only on push to main), call publish docker (only on push to main) |
+| build-and-test.yml | `./gradlew --build-cache --scan test jacocoTestReport`, sonar scan, upload test reports (only on failure), calls tag (only on push to main), call publish docker |
 | publish-app-version.yml    | create terra-helmfile PR, set version in dev   |
 | publish-docker.yml |  build docker image, tag with new version and/or git hash, push image to GCR and ACR, report version to Sherlock |
 | publish-java-client.yml | build, push java client to artifactory |
