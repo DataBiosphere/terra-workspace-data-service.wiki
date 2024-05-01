@@ -22,7 +22,6 @@ graph LR;
     pr-->|to main|pacts
     pr-->|all branches|buildint
     pr-->|all branches|buildtest
-    pr-->|all branches|docker
     pr-->|all branches|python
     push-->|all branches|buildtest
     push-->|to main|pacts
@@ -39,7 +38,7 @@ graph LR;
     tagpub-->|calls|appvers
     bumpskip["bump-skip(action)"]
     buildtest-->|uses|bumpskip
-    buildtest-->|"calls (on push to main)"|docker
+    buildtest-->|calls|docker
     buildtest-->|"calls (on push to main)"|tag3
 ```
 
