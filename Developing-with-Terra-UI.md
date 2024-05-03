@@ -2,10 +2,10 @@ When developing a new feature, it may be useful to point a local Terra UI at a l
 
 ## WDS
 
-Activate the `local` and `local-cors` profiles. `local-cors` will allow cross-origin requests from the Terra UI server running on a different port.
+Activate the `local` and `local-cors` profiles. `local-cors` will allow cross-origin requests from the Terra UI server running on a different port.  Note that `data-plane` is also required for WDS.
 
 ```
-export SPRING_PROFILES_ACTIVE=local,local-cors
+export SPRING_PROFILES_ACTIVE=local,local-cors,data-plane
 ```
 
 Set `WORKSPACE_ID` to the ID of a workspace in your workspaces list. Terra UI will use the workspace ID as the collection ID for WDS, so it must match an existing workspace.
