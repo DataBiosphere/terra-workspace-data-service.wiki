@@ -23,7 +23,7 @@ graph LR;
     pr-->|all branches|buildint
     pr-->|all branches|buildtest
     pr-->|all branches|python
-    push-->|to main|buildtest
+    push-->|all branches|buildtest
     push-->|to main|pacts
     push-->|to main|release
     push-->|to main|subdep
