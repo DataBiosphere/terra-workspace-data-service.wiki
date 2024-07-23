@@ -28,7 +28,6 @@ graph LR;
     push-->|to main|appcontext
     push-->|to main, uses|getappcontext
     push-->|to main|buildtest
-    push-->|to main|pacts
     push-->|to main|release
     push-->|to main|subdep
     dispatch-->|schedule or manual|e2e
