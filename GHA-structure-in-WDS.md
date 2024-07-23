@@ -22,13 +22,13 @@ graph LR;
     bee["create-bee(action)"]
     landing["landing-zone-attach(action)"]
     pr-->|to main|appcontext
-    pr-->|to main|getappcontext
+    pr-->|to main, uses|getappcontext
     pr-->|all branches|buildint
     pr-->|all branches|buildtest
     pr-->|all branches|python
     push-->|to main|appcontext
-    push-->|to main|getappcontext
-    push-->|all branches|buildtest
+    push-->|to main, uses|getappcontext
+    push-->|to main|buildtest
     push-->|to main|pacts
     push-->|to main|release
     push-->|to main|subdep
@@ -41,8 +41,7 @@ graph LR;
     tagpub-->|calls|java
     tagpub-->|calls|docker
     tagpub-->|calls|appvers
-    bumpskip["bump-skip(action)"]
-    buildtest-->|uses|bumpskip
+    getappcontext-->buildtest
     buildtest-->|calls|docker
     buildtest-->|"calls (on push to main)"|tag3
 ```
