@@ -21,11 +21,13 @@ graph LR;
     e2e[run-e2e-tests.yml]
     bee["create-bee(action)"]
     landing["landing-zone-attach(action)"]
+    pr-->|to main|appcontext
     pr-->|to main|getappcontext
     pr-->|all branches|buildint
     pr-->|all branches|buildtest
     pr-->|all branches|python
     push-->|to main|appcontext
+    push-->|to main|getappcontext
     push-->|all branches|buildtest
     push-->|to main|pacts
     push-->|to main|release
@@ -33,7 +35,6 @@ graph LR;
     dispatch-->|schedule or manual|e2e
     dispatch-->|manual|tagpub
     getappcontext-->pacts
-    pacts-->|calls|tag3
     e2e-->|uses|bee
     e2e-->|uses|landing
     tagpub-->|calls|python
