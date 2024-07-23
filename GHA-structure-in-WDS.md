@@ -12,7 +12,6 @@ graph LR;
     buildint[build-and-integration-test.yml]
     docker[publish-docker.yml]
     python[release-python-client.yml]
-    tag3[tag.yml]
     appvers[publish-app-version.yml]
     release[release-drafter.yml]
     subdep[submit-dependencies.yml]
@@ -43,7 +42,6 @@ graph LR;
     tagpub-->|calls|appvers
     getappcontext-->buildtest
     buildtest-->|calls|docker
-    buildtest-->|"calls (on push to main)"|tag3
 ```
 
 ### What each workflow does
