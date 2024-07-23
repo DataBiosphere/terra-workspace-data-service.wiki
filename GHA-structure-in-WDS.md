@@ -46,6 +46,8 @@ graph LR;
 ### What each workflow does
 | Workflow    | Jobs |
 | -------- | ------- |
+| compute-app-context.yml  | This is the standardized app versioning workflow. It computes the App Context and uploads the app version metadata as a dotenv file   |
+| get-app-context/actions.yml  | Retrieve the App Context from artifact   |
 | build-and-integration-test.yml  | `./gradlew integrationTest`, upload test reports (only on failure)   |
 | build-and-test.yml | `./gradlew --build-cache --scan test jacocoTestReport`, sonar scan, upload test reports (only on failure), calls tag (only on push to main), call publish docker |
 | publish-app-version.yml    | create terra-helmfile PR, set version in dev   |
