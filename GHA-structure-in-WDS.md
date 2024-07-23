@@ -5,6 +5,7 @@ graph LR;
     pr([on PR])
     push([on push])
     dispatch([on dispatch])
+    appcontext[compute-app-context.yml]
     pacts[publish-pacts.yml]
     buildtest[build-and-test.yml]
     buildint[build-and-integration-test.yml]
@@ -20,9 +21,11 @@ graph LR;
     bee["create-bee(action)"]
     landing["landing-zone-attach(action)"]
     pr-->|to main|pacts
+    pr-->|all branches|appcontext
     pr-->|all branches|buildint
     pr-->|all branches|buildtest
     pr-->|all branches|python
+    push-->|all branches|appcontext
     push-->|all branches|buildtest
     push-->|to main|pacts
     push-->|to main|release
