@@ -21,11 +21,11 @@ graph LR;
     bee["create-bee(action)"]
     landing["landing-zone-attach(action)"]
     pr-->|to main|pacts
-    pr-->|all branches|appcontext
+    pr-->|to main|appcontext
     pr-->|all branches|buildint
     pr-->|all branches|buildtest
     pr-->|all branches|python
-    push-->|all branches|appcontext
+    push-->|to main|appcontext
     push-->|all branches|buildtest
     push-->|to main|pacts
     push-->|to main|release
