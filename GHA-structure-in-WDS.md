@@ -28,7 +28,7 @@ graph LR;
     push-->|to main|appcontext
     push-->|to main, uses|getappcontext
     push-->|to main|buildtest
-    push-->|to main|release
+    push-->|to main|tagpub
     push-->|to main|subdep
     dispatch-->|schedule or manual|e2e
     dispatch-->|manual|tagpub
@@ -39,6 +39,7 @@ graph LR;
     tagpub-->|calls|java
     tagpub-->|calls|docker
     tagpub-->|calls|appvers
+    tagpub-->|calls|release
     getappcontext-->buildtest
     buildtest-->|calls|docker
 ```
