@@ -13,7 +13,6 @@ graph LR;
     docker[publish-docker.yml]
     python[release-python-client.yml]
     appvers[publish-app-version.yml]
-    release[release-drafter.yml]
     subdep[submit-dependencies.yml]
     tagpub[tag-and-publish.yml]
     java[publish-java-client.yml]
@@ -39,7 +38,6 @@ graph LR;
     tagpub-->|calls|java
     tagpub-->|calls|docker
     tagpub-->|calls|appvers
-    tagpub-->|calls|release
     getappcontext-->buildtest
     buildtest-->|calls|docker
 ```
