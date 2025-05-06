@@ -27,7 +27,6 @@ graph LR;
     push-->|to main|appcontext
     push-->|to main, uses|getappcontext
     push-->|to main|buildtest
-    push-->|to main|tagpub
     push-->|to main|subdep
     dispatch-->|schedule or manual|e2e
     dispatch-->|manual|tagpub
@@ -39,7 +38,7 @@ graph LR;
     tagpub-->|calls|docker
     tagpub-->|calls|appvers
     getappcontext-->buildtest
-    buildtest-->|calls|docker
+    buildtest-->|calls|tagpub
 ```
 
 ### What each workflow does
