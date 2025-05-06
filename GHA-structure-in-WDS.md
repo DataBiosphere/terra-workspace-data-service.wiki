@@ -14,7 +14,6 @@ graph LR;
     python[release-python-client.yml]
     appvers[publish-app-version.yml]
     subdep[submit-dependencies.yml]
-    tagpub[tag-and-publish.yml]
     java[publish-java-client.yml]
     e2e[run-e2e-tests.yml]
     bee["create-bee(action)"]
@@ -33,10 +32,10 @@ graph LR;
     getappcontext-->pacts
     e2e-->|uses|bee
     e2e-->|uses|landing
-    tagpub-->|calls|python
-    tagpub-->|calls|java
-    tagpub-->|calls|docker
-    tagpub-->|calls|appvers
+    buildtest-->|calls|python
+    buildtest-->|calls|java
+    buildtest-->|calls|docker
+    buildtest-->|calls|appvers
     getappcontext-->buildtest
 ```
 
@@ -46,7 +45,7 @@ graph LR;
 | compute-app-context.yml  | This is the standardized app versioning workflow. It computes the App Context and uploads the app version metadata as a dotenv file   |
 | get-app-context/actions.yml  | Retrieve the App Context from artifact   |
 | build-and-integration-test.yml  | `./gradlew integrationTest`, upload test reports (only on failure)   |
-| build-test-tag-and-publish.yml | `./gradlew --build-cache --scan test jacocoTestReport`, sonar scan, upload test reports (only on failure), calls tag (only on push to main), call publish docker |
+| build-test-tag-and-publish.yml | `./gradlew --build-cache --scan test jacocoTestReport`, sonar scan, upload test reports (only on failure), calls tag, call publish docker image, calls publish python client (only on push to main), calls publish java client (only on push to main), calls publish app version (only on push to main) |
 | publish-app-version.yml    | create terra-helmfile PR, set version in dev   |
 | publish-docker.yml |  build docker image, tag with new version and/or git hash, push image to GCR and ACR, report version to Sherlock |
 | publish-java-client.yml | build, push java client to artifactory |
@@ -55,4 +54,3 @@ graph LR;
 | run-e2e-tests.yaml | create-bee, attach-landing-zone, run e2e test, destroy-bee, report workflow result |
 | submit-dependencies.yml | generates and submits dependency graph for dependabot |
 | tag.yml | bumps tag to new patch version |
-| tag-and-publish.yml | bumps tag to new minor version, call python client, call java client, call docker image, creates a release, call publish app version|
