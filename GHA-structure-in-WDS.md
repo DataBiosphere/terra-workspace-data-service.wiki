@@ -38,7 +38,6 @@ graph LR;
     tagpub-->|calls|docker
     tagpub-->|calls|appvers
     getappcontext-->buildtest
-    buildtest-->|calls|tagpub
 ```
 
 ### What each workflow does
