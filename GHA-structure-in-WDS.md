@@ -8,7 +8,7 @@ graph LR;
     appcontext["compute-app-context.yml(promise)"]
     getappcontext["get-app-context(action)"]
     pacts[publish-pacts.yml]
-    buildtest[build-and-test.yml]
+    buildtest[build-test-tag-and-publish.yml]
     buildint[build-and-integration-test.yml]
     docker[publish-docker.yml]
     python[release-python-client.yml]
@@ -47,7 +47,7 @@ graph LR;
 | compute-app-context.yml  | This is the standardized app versioning workflow. It computes the App Context and uploads the app version metadata as a dotenv file   |
 | get-app-context/actions.yml  | Retrieve the App Context from artifact   |
 | build-and-integration-test.yml  | `./gradlew integrationTest`, upload test reports (only on failure)   |
-| build-and-test.yml | `./gradlew --build-cache --scan test jacocoTestReport`, sonar scan, upload test reports (only on failure), calls tag (only on push to main), call publish docker |
+| build-test-tag-and-publish.yml | `./gradlew --build-cache --scan test jacocoTestReport`, sonar scan, upload test reports (only on failure), calls tag (only on push to main), call publish docker |
 | publish-app-version.yml    | create terra-helmfile PR, set version in dev   |
 | publish-docker.yml |  build docker image, tag with new version and/or git hash, push image to GCR and ACR, report version to Sherlock |
 | publish-java-client.yml | build, push java client to artifactory |
