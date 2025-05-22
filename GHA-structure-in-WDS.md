@@ -32,7 +32,6 @@ graph LR;
     getappcontext-->pacts
     e2e-->|uses|bee
     e2e-->|uses|landing
-    buildtest-->|calls|python
     buildtest-->|calls|java
     buildtest-->|calls|docker
     buildtest-->|calls|appvers
@@ -45,7 +44,7 @@ graph LR;
 | compute-app-context.yml  | This is the standardized app versioning workflow. It computes the App Context and uploads the app version metadata as a dotenv file   |
 | get-app-context/actions.yml  | Retrieve the App Context from artifact   |
 | build-and-integration-test.yml  | `./gradlew integrationTest`, upload test reports (only on failure)   |
-| build-test-tag-and-publish.yml | `./gradlew --build-cache --scan test jacocoTestReport`, sonar scan, upload test reports (only on failure), calls tag, call publish docker image, calls publish python client (only on push to main), calls publish java client (only on push to main), calls publish app version (only on push to main) |
+| build-test-tag-and-publish.yml | `./gradlew --build-cache --scan test jacocoTestReport`, sonar scan, upload test reports (only on failure), calls tag, call publish docker image, calls publish java client (only on push to main), calls publish app version (only on push to main) |
 | publish-app-version.yml    | create terra-helmfile PR, set version in dev   |
 | publish-docker.yml |  build docker image, tag with new version and/or git hash, push image to GCR and ACR, report version to Sherlock |
 | publish-java-client.yml | build, push java client to artifactory |
