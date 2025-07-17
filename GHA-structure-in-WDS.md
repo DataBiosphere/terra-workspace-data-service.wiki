@@ -47,7 +47,7 @@ graph LR;
 | build-test-tag-and-publish.yml | `./gradlew --build-cache --scan test jacocoTestReport`, sonar scan, upload test reports (only on failure), calls tag, call publish docker image, calls publish java client (only on push to main), calls publish app version (only on push to main) |
 | publish-app-version.yml    | create terra-helmfile PR, set version in dev   |
 | publish-docker.yml |  build docker image, tag with new version and/or git hash, push image to GCR and ACR, report version to Sherlock |
-| publish-java-client.yml | build, push java client to artifactory |
+| publish-java-client.yml | build, push java client to artifact registry |
 | publish-pacts.yml | bumps tag, builds consumer contract tests, publish pacts to pact broker, run can-i-deploy |
 | release-python-client.yml | builds python client, runs pytest, publish to pypi (only on main) |
 | run-e2e-tests.yaml | create-bee, attach-landing-zone, run e2e test, destroy-bee, report workflow result |
