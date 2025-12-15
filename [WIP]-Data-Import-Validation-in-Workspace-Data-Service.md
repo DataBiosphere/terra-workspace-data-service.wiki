@@ -29,11 +29,12 @@ twds:
 ```
 
 **Key Configuration Fields:**
-- `urls`: Regex patterns matching source URLs
-- `requirePrivateWorkspace`: Enforces private workspace requirement
-- `requireProtectedDataPolicy`: Enforces protected data policy
-- `requiredAuthDomainGroups`: List of auth domains to apply to workspace
-- `alwaysApplyAuthDomains`: If `true`, always apply auth domains; if `false`, apply conditionally based on PFB content analysis
+- `allowed-hosts`: Inclusive list of URL hosts that imports are allowed to be from.  Any import not in the following sources OR the allowed-host list (or the drs.allowed-host defined elsewhere in `application.yml`) will be rejected
+- `sources.urls`: These are regex patterns, so more flexibly defined than `allowed-hosts`, but they come with defined requirements on the import:
+  - `requirePrivateWorkspace`: Enforces private workspace requirement; if `true`, imports from this source cannot import into public workspaces
+  - `requireProtectedDataPolicy`: Enforces protected data policy; if `true`, imports from this source cannot import into workspaces without the protected data policy
+  - `requiredAuthDomainGroups`: List of auth domains to apply to workspace.  Note that the workspaces will be modified, upon import, to have these auth domains applied.
+  - `alwaysApplyAuthDomains`: If `true`, always apply auth domains; if `false`, apply conditionally based on PFB content analysis
 
 ## Validation Stages
 
@@ -100,7 +101,7 @@ graph TD
     A[Import Request] --> B[Pre-Import Validation]
     B --> C{URL Valid?}
     C -->|No| D[Reject Import]
-    C -->|Yes| E{Workspace Valid?}
+    C -->|Yes| E{Workspace Complies with Requirements?}
     E -->|No| D
     E -->|Yes| F[Start Async Job]
     
@@ -122,54 +123,3 @@ graph TD
     N --> O[Import Data]
     O --> P[Complete]
 ```
-
-## Error Handling
-
-### Validation Failures
-- **Pre-import failures**: Return HTTP 400 with descriptive error message
-- **Runtime failures**: Job marked as failed with error details in job status
-
-### Common Error Scenarios
-1. **URL not allowed**: Host or URL pattern not in allowlist
-2. **Workspace incompatible**: Private/protected requirements not met
-3. **Policy conflicts**: Snapshot policies conflict with workspace settings
-4. **Network issues**: Connectivity problems during import
-
-## Testing Validation Logic
-
-Key test files demonstrate validation behavior:
-
-- [`PfbQuartzJobTest.java`](../blob/test/java/org/databiosphere/workspacedataservice/dataimport/pfb/PfbQuartzJobTest.java) - Runtime validation tests
-- Test resources in [`service/src/test/resources/avro/`](../tree/main/service/src/test/resources/avro/) - Various PFB scenarios
-
-The test suite includes scenarios for:
-- PFBs with/without NRES consent groups
-- PFBs with/without snapshot references  
-- Different `alwaysApplyAuthDomains` configurations
-- Auth domain application logic validation
-
-## Configuration Examples
-
-### Restrictive Source (Always Apply Auth Domains)
-```yaml
-- urls:
-    - ^https://restricted-source\.example\.com/.*
-  requirePrivateWorkspace: true
-  requireProtectedDataPolicy: true
-  requiredAuthDomainGroups:
-    - "restricted-data-access"
-  alwaysApplyAuthDomains: true
-```
-
-### Conditional Source (Content-Based Auth Domains)
-```yaml
-- urls:
-    - ^https://anvil-data\.example\.com/.*
-  requirePrivateWorkspace: false
-  requireProtectedDataPolicy: false
-  requiredAuthDomainGroups:
-    - "anvil-access"
-  alwaysApplyAuthDomains: false  # Only apply if no NRES consent + no snapshots
-```
-
-This validation framework ensures data import compliance with both security requirements and content-specific policies while maintaining flexibility for different data sources.
