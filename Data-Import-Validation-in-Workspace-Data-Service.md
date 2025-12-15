@@ -86,7 +86,7 @@ Auth domains are applied based on this decision matrix:
 
 | Condition | `alwaysApplyAuthDomains: true` | `alwaysApplyAuthDomains: false` |
 |-----------|-------------------------------|--------------------------------|
-| Has snapshots | ✅ Apply auth domains | ✅ Apply auth domains |
+| Has snapshots | ✅ Apply auth domains | ❌ Skip auth domains |
 | No snapshots + NRES consent | ✅ Apply auth domains | ❌ Skip auth domains |
 | No snapshots + No NRES consent | ✅ Apply auth domains | ✅ Apply auth domains |
 
@@ -103,13 +103,10 @@ graph TD
     E -->|Yes| F[Start Async Job]
     
     F --> G[PFB Content Analysis]
-    G --> H[Find Snapshots]
-    G --> I[Check NRES Consent]
+    G --> J{Snapshots Found?}
+    G --> K{NRES Consent?}
     
-    H --> J{Snapshots Found?}
-    I --> K{NRES Consent?}
-    
-    J -->|Yes| L[Apply Auth Domains]
+    J -->|Yes| M[Skip Auth Domains]
     J -->|No| K
     K -->|Yes + alwaysApply=false| M[Skip Auth Domains]
     K -->|No| L
