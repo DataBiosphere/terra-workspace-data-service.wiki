@@ -36,6 +36,8 @@ twds:
   - `requiredAuthDomainGroups`: List of auth domains to apply to workspace.  Note that the workspaces will be modified, upon import, to have these auth domains applied.
   - `alwaysApplyAuthDomains`: If `true`, always apply auth domains; if `false`, apply conditionally based on PFB content analysis
 
+This configuration is imported into an [`ImportSourceConfig`](../blob/main/service/src/main/java/org/databiosphere/workspacedataservice/config/DataImportProperties.java#L152) object.
+
 ## Validation Stages
 
 ### Stage 1: Pre-Import Synchronous Validation
@@ -54,22 +56,24 @@ This validation occurs in [`DefaultImportValidator.validateImport()`](../blob/ma
 
 ### Stage 2: Runtime Asynchronous Validation
 
+This validation occurs in `QuartzJob.executeInternal()` **during** the import job execution.
+
 This validation occurs in [`PfbQuartzJob.executeInternal()`](../blob/main/service/src/main/java/org/databiosphere/workspacedataservice/dataimport/pfb/PfbQuartzJob.java#L89-L135) **during** the import job execution.
 
 #### PFB Content Analysis
 
-The job performs early content inspection to determine auth domain requirements:
+PFBs do further import validation after the asynchronous job has started, since the requirements are sometimes defined inside the actual PFB content.  
 
-```java
-// Early PFB content inspection (HTTP connection #0)
-Set<UUID> snapshotIds = withPfbStream(uri, this::findSnapshots);
-boolean hasNresConsent = false;
-if (snapshotIds.isEmpty()) {
-  hasNresConsent = withPfbStream(uri, this::hasNresConsentGroup);
-}
-```
+All PFBs inspect the content for the presence of Terra Data Repo snapshots, and, if found, link those snapshots, which may require adding additional auth domains on the workspace:
 
-#### NRES Consent Group Detection
+1. **Snapshot discovery**: Extract `source_datarepo_snapshot_id` values from PFB records
+2. **Reference creation**: Create workspace references to discovered snapshots via Rawls API
+3. **Policy validation**: Ensure no policy conflicts between workspace and snapshots
+
+
+##### AnVIL Imports
+
+As of https://github.com/DataBiosphere/terra-workspace-data-service/pull/1075, AnVIL imports require inspection of the PFB content for the presence of a consent group in order to determine whether the data is open access or not.  
 
 The [`hasNresConsentGroup()`](../blob/main/service/src/main/java/org/databiosphere/workspacedataservice/dataimport/pfb/PfbQuartzJob.java#L264-L305) method checks if:
 
@@ -86,13 +90,6 @@ Auth domains are applied based on this decision matrix:
 | No snapshots + NRES consent | ✅ Apply auth domains | ❌ Skip auth domains |
 | No snapshots + No NRES consent | ✅ Apply auth domains | ✅ Apply auth domains |
 
-#### Snapshot Linking
-
-The job identifies and links Terra Data Repo snapshots:
-
-1. **Snapshot discovery**: Extract `source_datarepo_snapshot_id` values from PFB records
-2. **Reference creation**: Create workspace references to discovered snapshots via Rawls API
-3. **Policy validation**: Ensure no policy conflicts between workspace and snapshots
 
 ## Validation Flow Diagram
 
